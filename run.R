@@ -99,9 +99,10 @@ for (fn in wham_plot_fns) {
 }
 
 plot_wham_output(mod=base, 
-                 out.type='html', 
+                 out.type='html',
+                 dir.main = "K:/Data Analysis/Model/Spring/2025/wham/figures/FR",
                  plot.opts = list(browse = F,
-                                  ages.lab = c("1","2", "3", "4", "5", "6", "7", "8", "9", "10+")))
+                                  ages.lab = c("2", "3", "4", "5", "6", "7", "8", "9", "10","11+")))
 
 #naa tile plot
 

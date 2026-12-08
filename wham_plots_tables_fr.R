@@ -3541,7 +3541,7 @@ plot.retro <- function(mod,y.lab,y.range1 = NULL,y.range2 = NULL, alpha = 0.05, 
     }
 
     # relative retro plot
-    if(missing(y.lab)) y.lab <- bquote(paste("Mohn's ", rho, "(",.(what),")"))
+    if(missing(y.lab)) y.lab <- bquote(paste(rho," de Mohn ", "(",.(what),")"))
     rho.vals <- mohns_rho(mod)
 
     if(what %in% c("NAA","NAA_age")) for(s in 1:mod$input$data$n_stocks){
@@ -3560,7 +3560,7 @@ plot.retro <- function(mod,y.lab,y.range1 = NULL,y.range2 = NULL, alpha = 0.05, 
               plt.type <- 'n'
               y.range2 <- c(-1,1)
             }
-            plot(years,rel.res[[1]][,i],lwd=1,col=plot.colors[1],type=plt.type,xlab="Année",ylab=bquote(paste("Mohn's ", rho, "(Numbers at age ", .(mod$ages.lab[i]), ")")),ylim = y.range2)
+            plot(years,rel.res[[1]][,i],lwd=1,col=plot.colors[1],type=plt.type,xlab="Année",ylab=bquote(paste(rho, " de Mohn"," (Nombre à l'âge ", .(mod$ages.lab[i]), ")")),ylim = y.range2)
             grid(col = gray(0.7), lty = 2)
             for (j in 1:npeels) {
               lines(years[1:(n_years-j)],rel.res[[j+1]][1:(n_years-j),i], col = tcol[j+1])
@@ -3578,7 +3578,7 @@ plot.retro <- function(mod,y.lab,y.range1 = NULL,y.range2 = NULL, alpha = 0.05, 
           if(do.png) png(filename = file.path(od, paste0(what.print.s,"_retro_relative.png")), width = 10*144, height = 10*144, res = 144, pointsize = 12, family = fontfam)
           par(mfrow = c(1,1), mar = c(4,4,1,1), oma = c(0,0,4,0))
           y.range2 <- c(-1,max(sapply(rel.res, function(x) range(x[,age.ind]))))
-          plot(years,rel.res[[1]][,age.ind],lwd=1,col=plot.colors[1],type='l',xlab="Année",ylab=bquote(paste("Mohn's ", rho, "(Numbers at age ", .(mod$ages.lab[age.ind]), ")")),ylim = y.range2)
+          plot(years,rel.res[[1]][,age.ind],lwd=1,col=plot.colors[1],type='l',xlab="Année",ylab=bquote(paste(rho," de Mohn", " (Nombre à l'âge", .(mod$ages.lab[age.ind]), ")")),ylim = y.range2)
           grid(col = gray(0.7), lty = 2)
           for (j in 1:npeels) {
             lines(years[1:(n_years-j)],rel.res[[j+1]][1:(n_years-j),age.ind], col = tcol[j+1])
@@ -4278,7 +4278,7 @@ plot.tile.age.year <- function(mod, type="selAA", do.tex = FALSE, do.png = FALSE
               names_to = "Age", 
               names_prefix = "Age_",
               names_ptypes = list(Age = character()),
-              values_to = "Selectivity")
+              values_to = "Selectivité")
     df.plot$Age <- as.factor(as.integer(df.plot$Age))
     levels(df.plot$Age) <- ages.lab
     df.plot$Block <- factor(as.character(df.plot$Block), levels=block.names[include.selblock])
@@ -4350,12 +4350,12 @@ plot.tile.age.year <- function(mod, type="selAA", do.tex = FALSE, do.png = FALSE
     for(s in 1:mod$env$data$n_stocks) for(r in 1:mod$env$data$n_regions){
       df.NAA <- as.data.frame(rep$NAA_devs[s,r,,])
       colnames(df.NAA) <- paste0("Age_",1:n_ages)
-      df.NAA <- cbind.data.frame(Stock = mod$input$stock_names[s], Region = mod$input$region_names[r], Year = years_full, df.NAA)
+      df.NAA <- cbind.data.frame(Stock = mod$input$stock_names[s], Region = mod$input$region_names[r], Année = years_full, df.NAA)
       temp <- df.NAA |> tidyr::pivot_longer(tidyr::starts_with("Age"),
                 names_to = "Age", 
                 names_prefix = "Age_",
                 names_ptypes = list(Age = character()),
-                values_to = "Deviation") |> as.data.frame()
+                values_to = "Déviation") |> as.data.frame()
       df.plot <- rbind(df.plot, temp)
     }
     df.plot$Age <- as.factor(as.integer(df.plot$Age))
@@ -4370,7 +4370,7 @@ plot.tile.age.year <- function(mod, type="selAA", do.tex = FALSE, do.png = FALSE
         ggplot2::scale_y_discrete(expand=c(0,0)) + 
         ggplot2::theme_bw() + 
         ggplot2::facet_grid(Stock~Region, labeller = ggplot2::label_both) +
-        ggplot2::ggtitle("NAA deviations") + ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5)) +
+        ggplot2::ggtitle("Déviations NAA") + ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5)) +
         viridis::scale_fill_viridis()
       if(mod$env$data$n_years_proj>0) plt  <- plt + ggplot2::geom_vline(xintercept = tail(years,1), linetype = 2)
       print(plt)
