@@ -4350,7 +4350,7 @@ plot.tile.age.year <- function(mod, type="selAA", do.tex = FALSE, do.png = FALSE
     for(s in 1:mod$env$data$n_stocks) for(r in 1:mod$env$data$n_regions){
       df.NAA <- as.data.frame(rep$NAA_devs[s,r,,])
       colnames(df.NAA) <- paste0("Age_",1:n_ages)
-      df.NAA <- cbind.data.frame(Stock = mod$input$stock_names[s], Region = mod$input$region_names[r], Année = years_full, df.NAA)
+      df.NAA <- cbind.data.frame(Stock = mod$input$stock_names[s], Region = mod$input$region_names[r], Year = years_full, df.NAA)
       temp <- df.NAA |> tidyr::pivot_longer(tidyr::starts_with("Age"),
                 names_to = "Age", 
                 names_prefix = "Age_",
