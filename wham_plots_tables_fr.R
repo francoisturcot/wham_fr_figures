@@ -4278,7 +4278,7 @@ plot.tile.age.year <- function(mod, type="selAA", do.tex = FALSE, do.png = FALSE
               names_to = "Age", 
               names_prefix = "Age_",
               names_ptypes = list(Age = character()),
-              values_to = "Selectivité")
+              values_to = "Selectivity")
     df.plot$Age <- as.factor(as.integer(df.plot$Age))
     levels(df.plot$Age) <- ages.lab
     df.plot$Block <- factor(as.character(df.plot$Block), levels=block.names[include.selblock])
