@@ -100,7 +100,7 @@ for (fn in wham_plot_fns) {
 
 plot_wham_output(mod=base, 
                  out.type='html',
-                 dir.main = "K:/Data Analysis/Model/Fall/2025/wham/figures/FR/north",
+                 dir.main = "K:/Data Analysis/Model/Fall/2025/wham/figures/FR/south",
                  plot.opts = list(browse = F,
                                   ages.lab = c("2", "3", "4", "5", "6", "7", "8", "9", "10","11+")))
 
